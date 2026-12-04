@@ -1,0 +1,5 @@
+{
+  "name": "forge-extension",
+  "private": true,
+  "type": "module"
+}

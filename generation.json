@@ -1,0 +1,1406 @@
+{
+  "plugin": "omp-plugin-forge",
+  "marketplace": "omp-plugin-forge",
+  "version": {
+    "value": "0.1.0",
+    "source": "forge frontmatter metadata.version"
+  },
+  "update": "first",
+  "source": {
+    "origin": "~/AI/projects/omp-plugin-forge",
+    "transport": "local",
+    "commit": "08bac9378199c6baf506ff42315bbcd52f05bf14",
+    "contentHash": "sha256:91aea4247c5bbefc4883fc056f0df84b903a43e2997a19ed348fc4b4f12ec467"
+  },
+  "description": "Convert an Agent Skills repository into an installable OMP plugin distribution. Use when the user wants to convert, package, update, or debug a skills repo conversion for OMP, or asks what the forge plugin does.",
+  "files": [
+    {
+      "path": ".omp-plugin/marketplace.json",
+      "bytes": 471,
+      "origin": "generate"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/commands/forge.md",
+      "bytes": 351,
+      "origin": "generate"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/CHANGELOG.md",
+      "bytes": 4560,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/LICENSE",
+      "bytes": 1069,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/README.md",
+      "bytes": 27362,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/esm/browser.d.ts",
+      "bytes": 53488,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/esm/browser.js",
+      "bytes": 90922,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/esm/index.d.mts",
+      "bytes": 53488,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/esm/index.mjs",
+      "bytes": 91765,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/lib/browser.cjs",
+      "bytes": 91611,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/lib/browser.d.cts",
+      "bytes": 53488,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/lib/index.cjs",
+      "bytes": 91005,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/lib/index.d.ts",
+      "bytes": 53488,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/lib/node-worker.cjs",
+      "bytes": 1405,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/lib/node.cjs",
+      "bytes": 92380,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/lib/node.d.cts",
+      "bytes": 53488,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/lib/worker.cjs",
+      "bytes": 636,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/package.json",
+      "bytes": 3543,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/fflate/umd/index.js",
+      "bytes": 33044,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/LICENSE",
+      "bytes": 738,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/README.md",
+      "bytes": 6266,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/bin.mjs",
+      "bytes": 310,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/compose/compose-collection.js",
+      "bytes": 3500,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/compose/compose-doc.js",
+      "bytes": 1555,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/compose/compose-node.js",
+      "bytes": 4122,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/compose/compose-scalar.js",
+      "bytes": 3316,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/compose/composer.js",
+      "bytes": 8484,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/compose/resolve-block-map.js",
+      "bytes": 4915,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/compose/resolve-block-scalar.js",
+      "bytes": 7447,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/compose/resolve-block-seq.js",
+      "bytes": 1740,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/compose/resolve-end.js",
+      "bytes": 1239,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/compose/resolve-flow-collection.js",
+      "bytes": 8778,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/compose/resolve-flow-scalar.js",
+      "bytes": 7355,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/compose/resolve-props.js",
+      "bytes": 5552,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/compose/util-contains-newline.js",
+      "bytes": 1051,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/compose/util-empty-scalar-position.js",
+      "bytes": 816,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/compose/util-flow-indent-check.js",
+      "bytes": 494,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/compose/util-map-includes.js",
+      "bytes": 428,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/doc/Document.js",
+      "bytes": 12903,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/doc/anchors.js",
+      "bytes": 2276,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/doc/applyReviver.js",
+      "bytes": 1923,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/doc/createNode.js",
+      "bytes": 3061,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/doc/directives.js",
+      "bytes": 6188,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/errors.js",
+      "bytes": 2023,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/index.js",
+      "bytes": 879,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/log.js",
+      "bytes": 260,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/nodes/Alias.js",
+      "bytes": 3998,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/nodes/Collection.js",
+      "bytes": 5076,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/nodes/Node.js",
+      "bytes": 1339,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/nodes/Pair.js",
+      "bytes": 1124,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/nodes/Scalar.js",
+      "bytes": 700,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/nodes/YAMLMap.js",
+      "bytes": 4957,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/nodes/YAMLSeq.js",
+      "bytes": 3573,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/nodes/addPairToJSMap.js",
+      "bytes": 2289,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/nodes/identity.js",
+      "bytes": 1513,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/nodes/toJS.js",
+      "bytes": 1266,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/parse/cst-scalar.js",
+      "bytes": 9235,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/parse/cst-stringify.js",
+      "bytes": 1775,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/parse/cst-visit.js",
+      "bytes": 3966,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/parse/cst.js",
+      "bytes": 2886,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/parse/lexer.js",
+      "bytes": 24138,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/parse/line-counter.js",
+      "bytes": 1419,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/parse/parser.js",
+      "bytes": 35393,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/public-api.js",
+      "bytes": 3992,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/Schema.js",
+      "bytes": 1495,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/common/map.js",
+      "bytes": 439,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/common/null.js",
+      "bytes": 434,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/common/seq.js",
+      "bytes": 440,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/common/string.js",
+      "bytes": 421,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/core/bool.js",
+      "bytes": 607,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/core/float.js",
+      "bytes": 1399,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/core/int.js",
+      "bytes": 1324,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/core/schema.js",
+      "bytes": 480,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/json/schema.js",
+      "bytes": 1867,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/tags.js",
+      "bytes": 2962,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/yaml-1.1/binary.js",
+      "bytes": 2315,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/yaml-1.1/bool.js",
+      "bytes": 787,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/yaml-1.1/float.js",
+      "bytes": 1515,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/yaml-1.1/int.js",
+      "bytes": 2132,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/yaml-1.1/merge.js",
+      "bytes": 2524,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/yaml-1.1/omap.js",
+      "bytes": 2473,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/yaml-1.1/pairs.js",
+      "bytes": 2751,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/yaml-1.1/schema.js",
+      "bytes": 860,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/yaml-1.1/set.js",
+      "bytes": 3030,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/schema/yaml-1.1/timestamp.js",
+      "bytes": 3698,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/stringify/foldFlowLines.js",
+      "bytes": 4794,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/stringify/stringify.js",
+      "bytes": 4400,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/stringify/stringifyCollection.js",
+      "bytes": 5552,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/stringify/stringifyComment.js",
+      "bytes": 724,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/stringify/stringifyDocument.js",
+      "bytes": 2983,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/stringify/stringifyNumber.js",
+      "bytes": 778,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/stringify/stringifyPair.js",
+      "bytes": 5285,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/stringify/stringifyString.js",
+      "bytes": 13164,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/util.js",
+      "bytes": 594,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/dist/visit.js",
+      "bytes": 9107,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/index.js",
+      "bytes": 191,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/browser/package.json",
+      "bytes": 23,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/cli.d.ts",
+      "bytes": 1254,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/cli.mjs",
+      "bytes": 7462,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/compose-collection.d.ts",
+      "bytes": 582,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/compose-collection.js",
+      "bytes": 3613,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/compose-doc.d.ts",
+      "bytes": 623,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/compose-doc.js",
+      "bytes": 1615,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/compose-node.d.ts",
+      "bytes": 1225,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/compose-node.js",
+      "bytes": 4269,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/compose-scalar.d.ts",
+      "bytes": 393,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/compose-scalar.js",
+      "bytes": 3446,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/composer.d.ts",
+      "bytes": 2652,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/composer.js",
+      "bytes": 8692,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/resolve-block-map.d.ts",
+      "bytes": 457,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/resolve-block-map.js",
+      "bytes": 5071,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/resolve-block-scalar.d.ts",
+      "bytes": 484,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/resolve-block-scalar.js",
+      "bytes": 7500,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/resolve-block-seq.d.ts",
+      "bytes": 467,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/resolve-block-seq.js",
+      "bytes": 1812,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/resolve-end.d.ts",
+      "bytes": 283,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/resolve-end.js",
+      "bytes": 1264,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/resolve-flow-collection.d.ts",
+      "bytes": 636,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/resolve-flow-collection.js",
+      "bytes": 8927,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/resolve-flow-scalar.d.ts",
+      "bytes": 437,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/resolve-flow-scalar.js",
+      "bytes": 7417,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/resolve-props.d.ts",
+      "bytes": 848,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/resolve-props.js",
+      "bytes": 5579,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/util-contains-newline.d.ts",
+      "bytes": 131,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/util-contains-newline.js",
+      "bytes": 1081,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/util-empty-scalar-position.d.ts",
+      "bytes": 161,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/util-empty-scalar-position.js",
+      "bytes": 850,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/util-flow-indent-check.d.ts",
+      "bytes": 221,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/util-flow-indent-check.js",
+      "bytes": 547,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/util-map-includes.d.ts",
+      "bytes": 260,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/compose/util-map-includes.js",
+      "bytes": 471,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/doc/Document.d.ts",
+      "bytes": 6540,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/doc/Document.js",
+      "bytes": 13114,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/doc/anchors.d.ts",
+      "bytes": 958,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/doc/anchors.js",
+      "bytes": 2386,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/doc/applyReviver.d.ts",
+      "bytes": 445,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/doc/applyReviver.js",
+      "bytes": 1950,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/doc/createNode.d.ts",
+      "bytes": 662,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/doc/createNode.js",
+      "bytes": 3138,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/doc/directives.d.ts",
+      "bytes": 1910,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/doc/directives.js",
+      "bytes": 6237,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/errors.d.ts",
+      "bytes": 1260,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/errors.js",
+      "bytes": 2118,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/index.d.ts",
+      "bytes": 1394,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/index.js",
+      "bytes": 1769,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/log.d.ts",
+      "bytes": 226,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/log.js",
+      "bytes": 459,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/Alias.d.ts",
+      "bytes": 1077,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/Alias.js",
+      "bytes": 4042,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/Collection.d.ts",
+      "bytes": 2909,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/Collection.js",
+      "bytes": 5221,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/Node.d.ts",
+      "bytes": 2538,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/Node.js",
+      "bytes": 1382,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/Pair.d.ts",
+      "bytes": 1118,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/Pair.js",
+      "bytes": 1232,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/Scalar.d.ts",
+      "bytes": 1792,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/Scalar.js",
+      "bytes": 759,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/YAMLMap.d.ts",
+      "bytes": 2376,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/YAMLMap.js",
+      "bytes": 5105,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/YAMLSeq.d.ts",
+      "bytes": 2511,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/YAMLSeq.js",
+      "bytes": 3667,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/addPairToJSMap.d.ts",
+      "bytes": 236,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/addPairToJSMap.js",
+      "bytes": 2338,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/identity.d.ts",
+      "bytes": 1379,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/identity.js",
+      "bytes": 1794,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/toJS.d.ts",
+      "bytes": 986,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/nodes/toJS.js",
+      "bytes": 1292,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/options.d.ts",
+      "bytes": 11186,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/parse/cst-scalar.d.ts",
+      "bytes": 3528,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/parse/cst-scalar.js",
+      "bytes": 9382,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/parse/cst-stringify.d.ts",
+      "bytes": 310,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/parse/cst-stringify.js",
+      "bytes": 1799,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/parse/cst-visit.d.ts",
+      "bytes": 2241,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/parse/cst-visit.js",
+      "bytes": 3986,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/parse/cst.d.ts",
+      "bytes": 3500,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/parse/cst.js",
+      "bytes": 3242,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/parse/lexer.d.ts",
+      "bytes": 2921,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/parse/lexer.js",
+      "bytes": 24149,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/parse/line-counter.d.ts",
+      "bytes": 733,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/parse/line-counter.js",
+      "bytes": 1445,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/parse/parser.d.ts",
+      "bytes": 2534,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/parse/parser.js",
+      "bytes": 35551,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/public-api.d.ts",
+      "bytes": 2864,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/public-api.js",
+      "bytes": 4187,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/Schema.d.ts",
+      "bytes": 787,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/Schema.js",
+      "bytes": 1547,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/common/map.d.ts",
+      "bytes": 88,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/common/map.js",
+      "bytes": 483,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/common/null.d.ts",
+      "bytes": 108,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/common/null.js",
+      "bytes": 469,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/common/seq.d.ts",
+      "bytes": 88,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/common/seq.js",
+      "bytes": 484,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/common/string.d.ts",
+      "bytes": 83,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/common/string.js",
+      "bytes": 457,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/core/bool.d.ts",
+      "bytes": 108,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/core/bool.js",
+      "bytes": 635,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/core/float.d.ts",
+      "bytes": 166,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/core/float.js",
+      "bytes": 1510,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/core/int.d.ts",
+      "bytes": 160,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/core/int.js",
+      "bytes": 1407,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/core/schema.d.ts",
+      "bytes": 98,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/core/schema.js",
+      "bytes": 509,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/json-schema.d.ts",
+      "bytes": 1998,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/json/schema.d.ts",
+      "bytes": 118,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/json/schema.js",
+      "bytes": 1900,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/tags.d.ts",
+      "bytes": 1423,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/tags.js",
+      "bytes": 3239,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/types.d.ts",
+      "bytes": 3763,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/binary.d.ts",
+      "bytes": 83,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/binary.js",
+      "bytes": 2800,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/bool.d.ts",
+      "bytes": 174,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/bool.js",
+      "bytes": 841,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/float.d.ts",
+      "bytes": 166,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/float.js",
+      "bytes": 1626,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/int.d.ts",
+      "bytes": 200,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/int.js",
+      "bytes": 2232,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/merge.d.ts",
+      "bytes": 459,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/merge.js",
+      "bytes": 2616,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/omap.d.ts",
+      "bytes": 936,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/omap.js",
+      "bytes": 2581,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/pairs.d.ts",
+      "bytes": 725,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/pairs.js",
+      "bytes": 2854,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/schema.d.ts",
+      "bytes": 98,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/schema.js",
+      "bytes": 912,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/set.d.ts",
+      "bytes": 1259,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/set.js",
+      "bytes": 3114,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/timestamp.d.ts",
+      "bytes": 194,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/schema/yaml-1.1/timestamp.js",
+      "bytes": 3775,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/stringify/foldFlowLines.d.ts",
+      "bytes": 1273,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/stringify/foldFlowLines.js",
+      "bytes": 4885,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/stringify/stringify.d.ts",
+      "bytes": 865,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/stringify/stringify.js",
+      "bytes": 4534,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/stringify/stringifyCollection.d.ts",
+      "bytes": 528,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/stringify/stringifyCollection.js",
+      "bytes": 5718,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/stringify/stringifyComment.d.ts",
+      "bytes": 419,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/stringify/stringifyComment.js",
+      "bytes": 801,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/stringify/stringifyDocument.d.ts",
+      "bytes": 260,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/stringify/stringifyDocument.js",
+      "bytes": 3104,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/stringify/stringifyNumber.d.ts",
+      "bytes": 147,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/stringify/stringifyNumber.js",
+      "bytes": 808,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/stringify/stringifyPair.d.ts",
+      "bytes": 248,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/stringify/stringifyPair.js",
+      "bytes": 5470,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/stringify/stringifyString.d.ts",
+      "bytes": 357,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/stringify/stringifyString.js",
+      "bytes": 13345,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/test-events.d.ts",
+      "bytes": 96,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/test-events.js",
+      "bytes": 4274,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/util.d.ts",
+      "bytes": 835,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/util.js",
+      "bytes": 1008,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/visit.d.ts",
+      "bytes": 5048,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/dist/visit.js",
+      "bytes": 9253,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/package.json",
+      "bytes": 3254,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/node_modules/yaml/util.js",
+      "bytes": 80,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/package.json",
+      "bytes": 451,
+      "origin": "generate"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/pi-extension/index.js",
+      "bytes": 4346,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/pi-extension/package.json",
+      "bytes": 71,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/SKILL.md",
+      "bytes": 2658,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/analyze/modes.ts",
+      "bytes": 15729,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/analyze/pipeline.ts",
+      "bytes": 6292,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/analyze/readme.ts",
+      "bytes": 7103,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/analyze/resources.ts",
+      "bytes": 3166,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/analyze/skillmd.ts",
+      "bytes": 8779,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/analyze/tokens.ts",
+      "bytes": 1326,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/cli.ts",
+      "bytes": 9134,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/discover/discover.ts",
+      "bytes": 6536,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/errors.ts",
+      "bytes": 409,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/extension/modes.ts",
+      "bytes": 9998,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/extension/runtime.ts",
+      "bytes": 12749,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/generate/generate.ts",
+      "bytes": 44218,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/input/parse-input.ts",
+      "bytes": 2347,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/ir/ir.ts",
+      "bytes": 14053,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/source/github.ts",
+      "bytes": 6562,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/source/local.ts",
+      "bytes": 1881,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/source/resolve.ts",
+      "bytes": 593,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/source/snapshot.ts",
+      "bytes": 2513,
+      "origin": "copy"
+    },
+    {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/types.ts",
+      "bytes": 2888,
+      "origin": "copy"
+    }
+  ],
+  "removed": [],
+  "modeSwitches": [],
+  "extensionRuntime": {
+    "mode": "reuse",
+    "entry": "pi-extension/index.js",
+    "files": [
+      "pi-extension/index.js",
+      "pi-extension/package.json"
+    ]
+  },
+  "bundlePolicy": "all-skill-dir-files",
+  "excluded": [],
+  "warnings": []
+}
