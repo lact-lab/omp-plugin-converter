@@ -21,7 +21,7 @@ import {
 import { resolveSource } from "./source/resolve.ts";
 import { isRecord, type FetchRecord } from "./types.ts";
 
-const HELP = `usage: bun run forge <command> [args]
+const HELP = `usage: bun run convert <command> [args]
 
 commands:
   fetch <github-url|owner/repo|local-path> [--out <file>]
@@ -37,7 +37,7 @@ commands:
       tree plus generation.json into --out dir. Default: omp's marketplace
       cache, <omp>/plugins/cache/marketplaces/<plugin> (~/.omp; PI_CONFIG_DIR,
       OMP_PROFILE/PI_PROFILE and $XDG_DATA_HOME/omp resolve like omp itself).
-      The default target must be new or a previous forge output — a git
+      The default target must be new or a previous converter output — a git
       checkout there (omp's own marketplace clone of the same name) is
       refused. Explicit --out keeps cwd-relative semantics.
       Afterwards registers the marketplace via "omp plugin marketplace add"
@@ -88,19 +88,19 @@ export function parseOutArgs(rest: string[]): {
  * The omp root resolves like omp itself (Windows `%USERPROFILE%\.omp`,
  * Linux/macOS `~/.omp` or a migrated `$XDG_DATA_HOME/omp`, profiles too), so
  * conversions land in the same omp-managed tree on every machine and cwd
- * stops mattering (the /forge extension spawns without a cwd override). */
+ * stops mattering (the /plugin-convert extension spawns without a cwd override). */
 export function defaultGenerateDir(origin: string, home?: string): string {
   const cache = ompMarketplacesCacheDir(home === undefined ? {} : { home });
   return join(cache, slugifyName(repoNameFromOrigin(origin), origin));
 }
 
 /** Refuse to write the DEFAULT target over a directory that is not a
- * previous forge output. omp manages marketplace cache dirs itself and
+ * previous converter output. omp manages marketplace cache dirs itself and
  * replaces same-named git clones wholesale (promoteCloneToCache rm's the
  * target), so a git checkout there must never be rewritten; anything else
- * without a generation record is not forge's either. Explicit --out targets
+ * without a generation record is not converter's either. Explicit --out targets
  * keep the old semantics — the user picked the path. */
-export async function assertForgeTarget(dir: string): Promise<void> {
+export async function assertConverterTarget(dir: string): Promise<void> {
   if (!existsSync(dir)) return;
   if (existsSync(join(dir, ".git"))) {
     throw new GeneratorError(
@@ -109,7 +109,7 @@ export async function assertForgeTarget(dir: string): Promise<void> {
   }
   if ((await readPreviousGeneration(dir)) === null) {
     throw new GeneratorError(
-      `refusing to write ${dir}: it exists but holds no forge generation.json. Remove it or pass --out <dir>`,
+      `refusing to write ${dir}: it exists but holds no converter generation.json. Remove it or pass --out <dir>`,
     );
   }
 }
@@ -130,8 +130,9 @@ async function promptAuthor(): Promise<string | null> {
  * registered path, so no omp-internal state is written here. Never throws:
  * registration trouble is reported, the conversion itself already succeeded.
  * "already exists" is a note, not an error — re-running generate against a
- * registered marketplace is the normal idempotent case. */
-async function registerMarketplace(
+ * registered marketplace is the normal idempotent case.
+ * Exported for tests: the omp invocation is mocked there. */
+export async function registerMarketplace(
   dir: string,
   plugin: string | null,
   marketplace: string | null,
@@ -161,7 +162,11 @@ async function registerMarketplace(
     } else {
       const detail = `${stdout}\n${stderr}`.trim();
       if (/already exists/i.test(detail)) {
-        const repoint = await repointNote(marketplace, dir);
+        const repoint = repointNote(
+          marketplace,
+          dir,
+          await readFile(ompMarketplacesRegistryPath(), "utf8").catch(() => null),
+        );
         process.stdout.write(
           `marketplace ${marketplace} is already registered; install with: ${installCmd}\n${repoint}`,
         );
@@ -182,15 +187,18 @@ async function registerMarketplace(
 /** When a marketplace of this name is already registered but its stored
  * source points elsewhere (e.g. an older default output dir), say how to
  * repoint it — omp registers one source per name, so "already exists"
- * would otherwise hide that installs would keep coming from the old tree. */
-async function repointNote(marketplace: string, dir: string): Promise<string> {
+ * would otherwise hide that installs would keep coming from the old tree.
+ * Pure over the already-read registry text (test seam); the caller reads the
+ * file. Windows registry paths may differ only in letter case, so the
+ * comparison ignores case there. */
+export function repointNote(
+  marketplace: string,
+  dir: string,
+  registryText: string | null,
+): string {
   try {
-    const text = await readFile(
-      ompMarketplacesRegistryPath(),
-      "utf8",
-    ).catch(() => null);
-    if (text === null) return "";
-    const json: unknown = JSON.parse(text);
+    if (registryText === null) return "";
+    const json: unknown = JSON.parse(registryText);
     if (!isRecord(json) || !Array.isArray(json.marketplaces)) return "";
     for (const entry of json.marketplaces) {
       if (!isRecord(entry) || typeof entry.name !== "string") continue;
@@ -201,7 +209,13 @@ async function repointNote(marketplace: string, dir: string): Promise<string> {
       // git/github registrations are expected to differ from a local output
       // dir (release flows regenerate there on purpose).
       if (sourceType !== "local") return "";
-      if (resolve(sourceUri) !== resolve(dir)) {
+      const registered = resolve(sourceUri);
+      const target = resolve(dir);
+      const same =
+        process.platform === "win32"
+          ? registered.toLowerCase() === target.toLowerCase()
+          : registered === target;
+      if (!same) {
         return [
           `note: registered source points elsewhere: ${sourceUri}`,
           `repoint it to the new output dir:`,
@@ -280,7 +294,7 @@ async function cmdGenerate(
       outDir ?? defaultGenerateDir(analysis.forgeIr.source.origin),
     );
     if (!outGiven) {
-      await assertForgeTarget(dir);
+      await assertConverterTarget(dir);
     }
     const previous = await readPreviousGeneration(dir);
     // An explicit --owner is a user-visible metadata change: regenerate (and

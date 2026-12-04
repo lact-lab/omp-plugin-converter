@@ -92,7 +92,7 @@ export function isUpToDate(
 
 /** Next distribution version after a source update. Semver gets a patch bump
  * (suffix kept: `3.1.1→3.1.2`, `1.0.0-beta→1.0.1-beta`); non-semver gets a
- * `-forge.N` counter (D-4, Decisions phase5-marketplace-design). */
+ * `-converter.N` counter (D-4, Decisions phase5-marketplace-design). */
 export function bumpVersion(version: string): string {
   const semver = /^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)(?<rest>.*)$/.exec(
     version,
@@ -100,11 +100,11 @@ export function bumpVersion(version: string): string {
   if (semver?.groups) {
     return `${semver.groups.major}.${semver.groups.minor}.${Number(semver.groups.patch) + 1}${semver.groups.rest}`;
   }
-  const counter = /-forge\.(?<n>\d+)$/.exec(version);
+  const counter = /-converter\.(?<n>\d+)$/.exec(version);
   if (counter?.groups) {
-    return `${version.slice(0, counter.index)}-forge.${Number(counter.groups.n) + 1}`;
+    return `${version.slice(0, counter.index)}-converter.${Number(counter.groups.n) + 1}`;
   }
-  return `${version}-forge.1`;
+  return `${version}-converter.1`;
 }
 
 /** Summarize the last conversion recorded in `<outDir>/generation.json`
@@ -164,7 +164,7 @@ function readJson(text: string): Record<string, unknown> | null {
 function bareSpecifiers(text: string): string[] {
   const specs: string[] = [];
   for (const match of text.matchAll(
-    /(?:require\(\s*|from\s+|import\s+)["']([^"']+)["']/g,
+    /(?:require\(\s*|from\s+|import\s+|import\s*\(\s*)["']([^"']+)["']/g,
   )) {
     const spec = match[1] ?? "";
     if (!/^(?:\.{1,2}\/|\/|[A-Za-z]:[\\/]|node:|bun:|data:|#)/.test(spec)) {
@@ -340,6 +340,19 @@ function rebuildSkillMd(
   return `---\n${yamlStringify(compliant, { lineWidth: 0 })}---\n${body}`;
 }
 
+/** TOML basic-string escapes. `\\` must resolve in the same pass as the
+ * other escapes: sequential `.replace()` calls turned `"a\\nb"` into
+ * backslash + newline instead of the literal `\n`. */
+const BASIC_ESCAPES: Record<string, string> = {
+  b: "\b",
+  f: "\f",
+  n: "\n",
+  r: "\r",
+  t: "\t",
+  '"': '"',
+  "\\": "\\",
+};
+
 /** Minimal TOML command parser for the `{description,prompt}` shape used by
  * Pi-style command files. Supports basic and literal single-line strings
  * plus `"""` multiline basic strings. */
@@ -353,17 +366,13 @@ export function parseCommandToml(
   const lines = text.split(/\r?\n/);
   let index = 0;
   const decodeBasic = (raw: string): string =>
-    raw
-      .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex: string) =>
-        String.fromCharCode(Number.parseInt(hex, 16)),
-      )
-      .replace(/\\t/g, "\t")
-      .replace(/\\r/g, "\r")
-      .replace(/\\n/g, "\n")
-      .replace(/\\b/g, "\b")
-      .replace(/\\f/g, "\f")
-      .replace(/\\"/g, '"')
-      .replace(/\\\\/g, "\\");
+    raw.replace(
+      /\\u([0-9a-fA-F]{4})|\\(.)/g,
+      (_, hex: string | undefined, ch: string | undefined) =>
+        hex !== undefined
+          ? String.fromCharCode(Number.parseInt(hex, 16))
+          : (BASIC_ESCAPES[ch ?? ""] ?? ch ?? ""),
+    );
   while (index < lines.length) {
     const line = lines[index] ?? "";
     index += 1;
@@ -650,7 +659,7 @@ async function* walkTree(dir: string): AsyncGenerator<string> {
 }
 
 /** Delete files under `outDir/<subtree>` that the new generation no longer
- * writes, then prune directories left empty. The subtree is forge-managed;
+ * writes, then prune directories left empty. The subtree is converter-managed;
  * nothing outside it is touched. Rel paths are posix, relative to outDir. */
 async function pruneStaleOutput(
   outDir: string,
@@ -696,6 +705,9 @@ async function pruneStaleOutput(
 /** Owner segment of a GitHub origin URL (null for non-GitHub origins —
  * local paths never match). */
 function githubOwnerFromOrigin(origin: string): string | null {
+  // Local paths can legitimately contain a `github.com/` directory segment;
+  // only a real URL identifies the source author.
+  if (!/^https?:\/\//.test(origin)) return null;
   const match = /github\.com\/([^/?#]+)\//.exec(origin);
   return match?.[1] ?? null;
 }
@@ -718,11 +730,23 @@ export async function generateMarketplace(
 ): Promise<GenerationRecord> {
   const warnings: string[] = [...ir.unhandled.map((item) => `unhandled: ${item}`)];
   const plugin = slugifyName(repoNameFromOrigin(ir.source.origin), ir.source.origin);
-  // Marketplace name = plugin name (2026-12-04: the `-forge` suffix was
+  // Marketplace name = plugin name (2026-12-04: the `-converter` suffix was
   // dropped — install IDs and cache dir names read cleaner as
   // `<plugin>@<plugin>` / `<plugin>___<plugin>___<version>`. Adding fails
   // when a marketplace of that name already exists; OMP rejects it.)
   const marketplace = plugin;
+  // A renamed plugin (or a different source converted into the same outDir)
+  // leaves the old plugins/<name>/ tree behind; the previous record names
+  // it, so it is provably converter's own stale output — remove it.
+  if (previous !== null && typeof previous.plugin === "string" && previous.plugin !== plugin) {
+    await rm(join(outDir, "plugins", previous.plugin), {
+      recursive: true,
+      force: true,
+    });
+    warnings.push(
+      `previous plugin tree removed: plugins/${previous.plugin} (this run generates ${plugin})`,
+    );
+  }
   const container = await readContainer(ir, sourceRoot);
   // Catalog owner = the SOURCE's author, never the converter (user decision
   // 2026-12-04): --owner override > manifest author > GitHub owner segment >
@@ -778,9 +802,16 @@ export async function generateMarketplace(
       /^[^/\\]+$/.test(skill.name) ? skill.name : skill.name.split("/").pop() ?? skill.name,
       `skill ${skill.name}`,
     );
-    const existing = usedSkillDirs.get(outName);
-    if (existing !== undefined) {
-      outName = slugifyName(`${plugin}-${outName}`, `namespace ${outName}`);
+    while (usedSkillDirs.has(outName)) {
+      const namespaced = slugifyName(`${plugin}-${outName}`, `namespace ${outName}`);
+      // Truncation to the 64-char limit can stop changing the name — fail
+      // loudly instead of silently merging two skills into one directory.
+      if (namespaced === outName) {
+        throw new GeneratorError(
+          `cannot derive a unique skill directory name for ${skill.name} (plugin ${plugin})`,
+        );
+      }
+      outName = namespaced;
       warnings.push(
         `skill name collision: ${skill.name} → namespaced to ${outName}`,
       );
@@ -968,6 +999,13 @@ export async function generateMarketplace(
       }
     }
   }
+  if (extensionRuntime.mode === "reuse") {
+    // The copied code runs on the user's machine after install — say so at
+    // the point the user sees the conversion result.
+    warnings.push(
+      `extension runtime reused from source (${extensionRuntime.files.length} files): review the copied code before installing`,
+    );
+  }
   if (extensionRuntime.mode === "none" && modesDefinition.definition !== null) {
     extensionRuntime.mode = "generated";
     extensionRuntime.entry = "pi-extension/index.js";
@@ -999,8 +1037,8 @@ export async function generateMarketplace(
   // Commands the plugin runtime registers programmatically. omp reads static
   // commands/<name>.md in installed marketplace plugins as `<plugin>:<name>`
   // (claude-plugins provider), so a static twin of a runtime-registered
-  // command shows up twice in the composer (e.g. /forge and
-  // /omp-plugin-forge:forge). Generated runtimes own their mode switches; a
+  // command shows up twice in the composer (e.g. /plugin-convert and
+  // /omp-plugin-converter:converter). Generated runtimes own their mode switches; a
   // reused source runtime owns every command it registers via a literal
   // registerCommand("name") call — scan the copied runtime files. Dynamic
   // names cannot be seen here and keep the static file.

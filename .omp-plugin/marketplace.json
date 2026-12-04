@@ -1,14 +1,14 @@
 {
-  "name": "omp-plugin-forge",
+  "name": "omp-plugin-converter",
   "owner": {
     "name": "lact-lab"
   },
   "plugins": [
     {
-      "name": "omp-plugin-forge",
-      "source": "./plugins/omp-plugin-forge",
-      "description": "Convert an Agent Skills repository into an installable OMP plugin distribution. Use when the user wants to convert, package, update, or debug a skills repo conversion for OMP, or asks what the forge plugin does.",
-      "version": "0.1.2",
+      "name": "omp-plugin-converter",
+      "source": "./plugins/omp-plugin-converter",
+      "description": "Convert an Agent Skills repository into an installable OMP plugin distribution. Use when the user wants to convert, package, update, or debug a skills repo conversion for OMP, or asks what the converter plugin does.",
+      "version": "0.1.3",
       "license": "MIT"
     }
   ]

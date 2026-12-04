@@ -9,15 +9,15 @@ import type { SkillResources } from "../analyze/resources.ts";
  *
  * Decouples Source Analyzer (2-2〜2-7) from Plugin Generator (Phase 3).
  * Every piece of information carries provenance: `source-derived` facts are
- * read from the original repository; `forge-inferred` values are produced by
- * Forge's fusion/estimation. The generator must be able to tell them apart.
+ * read from the original repository; `converter-inferred` values are produced by
+ * Converter's fusion/estimation. The generator must be able to tell them apart.
  *
  * Element kinds: Skill / Agent / Command / Extension / Mode / Dependencies /
  * FileReferences (MODES and FILE REFERENCES are first-class, not stringly
  * attached to skills).
  */
 
-export type IrOrigin = "source-derived" | "forge-inferred";
+export type IrOrigin = "source-derived" | "converter-inferred";
 
 export interface IrProvenance {
   origin: IrOrigin;
@@ -279,7 +279,7 @@ export function buildForgeIr(analysis: ForgeAnalysis): ForgeIr {
         (hint) => `/${hint.command}${hint.arg ? ` ${hint.arg}` : ""}`,
       ),
       provenance: {
-        origin: "forge-inferred",
+        origin: "converter-inferred",
         source: "local-skill-discrimination",
         detail: estimate.confidence,
       },

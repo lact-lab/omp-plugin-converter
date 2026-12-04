@@ -1,4 +1,4 @@
-// forge plugin entry — /forge slash command that launches the bundled CLI.
+// converter plugin entry — /plugin-convert slash command that launches the bundled CLI.
 // Hand-written source extension (TASKS 6-3 / D-2): the generator byte-copies
 // this file when the source repo ships a pi-extension/, and declares it via
 // package.json#omp.extensions. Node builtins only — no external deps.
@@ -8,14 +8,14 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pluginRoot = dirname(here);
-const cliPath = join(pluginRoot, "skills", "forge", "scripts", "src", "cli.ts");
+const cliPath = join(pluginRoot, "skills", "plugin-convert", "scripts", "src", "cli.ts");
 const USAGE =
-  "usage: /forge <github-url|owner/repo|local-path> [--out <dir>] (requires bun)";
+  "usage: /plugin-convert <github-url|owner/repo|local-path> [--out <dir>] (requires bun)";
 
 /** Split the raw command text into argv, keeping double-quoted segments
  * (paths with spaces) whole. Throws on an unbalanced quote — a raw quote
  * passed through would end up inside a path. Exported for tests. */
-export function splitForgeArgs(text) {
+export function splitCommandArgs(text) {
   const s = String(text || "");
   if ((s.match(/"/g) ?? []).length % 2 === 1) {
     throw new Error("unbalanced double quote in arguments");
@@ -25,12 +25,12 @@ export function splitForgeArgs(text) {
     .filter((arg) => arg !== "");
 }
 
-export default function forgeExtension(pi) {
+export default function converterExtension(pi) {
   // One conversion at a time: two bun processes writing the same outDir can
   // tear generation.json, which the next run's update detection reads.
   let running = false;
 
-  pi.registerCommand("forge", {
+  pi.registerCommand("plugin-convert", {
     description:
       "Convert an Agent Skills repo (GitHub URL, owner/repo, or local path) into an OMP plugin distribution. Args: <source> [--out <dir>]. Requires bun.",
     handler: async (args, ctx) => {
@@ -42,7 +42,7 @@ export default function forgeExtension(pi) {
       if (running) {
         if (ctx?.ui?.notify) {
           ctx.ui.notify(
-            "forge: a conversion is already running — wait for its notification.",
+            "converter: a conversion is already running — wait for its notification.",
             "warning",
           );
         }
@@ -50,11 +50,11 @@ export default function forgeExtension(pi) {
       }
       let cliArgs;
       try {
-        cliArgs = splitForgeArgs(text);
+        cliArgs = splitCommandArgs(text);
       } catch (error) {
         if (ctx?.ui?.notify) {
           ctx.ui.notify(
-            "forge: " +
+            "converter: " +
               (error instanceof Error ? error.message : String(error)) +
               " — " + USAGE,
             "error",
@@ -77,13 +77,13 @@ export default function forgeExtension(pi) {
       };
       child.stdout?.on("data", collect);
       child.stderr?.on("data", collect);
-      if (ctx?.ui?.setStatus) ctx.ui.setStatus("forge", "● forge: converting");
+      if (ctx?.ui?.setStatus) ctx.ui.setStatus("converter", "● converter: converting");
       child.on("error", (error) => {
         running = false;
-        if (ctx?.ui?.setStatus) ctx.ui.setStatus("forge", undefined);
+        if (ctx?.ui?.setStatus) ctx.ui.setStatus("converter", undefined);
         if (ctx?.ui?.notify) {
           ctx.ui.notify(
-            "forge: failed to start bun (" +
+            "converter: failed to start bun (" +
               (error && error.message ? error.message : String(error)) +
               "). Make sure bun is installed (https://bun.sh) and on the PATH of the app that launched OMP.",
             "error",
@@ -92,7 +92,7 @@ export default function forgeExtension(pi) {
       });
       child.on("close", (code) => {
         running = false;
-        if (ctx?.ui?.setStatus) ctx.ui.setStatus("forge", undefined);
+        if (ctx?.ui?.setStatus) ctx.ui.setStatus("converter", undefined);
         if (!ctx?.ui?.notify) return;
         const lines = tail.split(/\r?\n/).filter((line) => line.trim() !== "");
         const written = lines.find((line) =>
@@ -101,12 +101,12 @@ export default function forgeExtension(pi) {
         const tailText = lines.slice(-2).join(" — ");
         if (code === 0) {
           ctx.ui.notify(
-            "forge: done" + (written ? " (" + written.trim() + ")" : ""),
+            "converter: done" + (written ? " (" + written.trim() + ")" : ""),
             "info",
           );
         } else {
           ctx.ui.notify(
-            "forge: failed (exit " + code + ")" +
+            "converter: failed (exit " + code + ")" +
               (tailText ? " — " + tailText : ""),
             "error",
           );

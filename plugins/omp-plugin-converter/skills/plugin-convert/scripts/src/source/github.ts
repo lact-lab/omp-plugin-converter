@@ -43,7 +43,7 @@ function assertArchiveBudget(
 }
 
 const HEADERS = {
-  "User-Agent": "omp-plugin-forge",
+  "User-Agent": "omp-plugin-converter",
   Accept: "application/vnd.github+json",
 };
 

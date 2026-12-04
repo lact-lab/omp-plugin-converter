@@ -1,5 +1,5 @@
 {
-  "name": "forge-extension",
+  "name": "plugin-convert-extension",
   "private": true,
   "type": "module"
 }

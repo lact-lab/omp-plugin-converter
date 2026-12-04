@@ -7,11 +7,11 @@ import type { ParsedSkillEntry } from "./skillmd.ts";
  * Mode estimation & local-skill discrimination (TASKS 2-6).
  * Fuses README usage rows, entry level hints and the resource graph into
  * per-skill mode candidates. Every candidate carries evidence tagged as
- * source-derived (read from the repo) or forge-inferred (fused/decided).
+ * source-derived (read from the repo) or converter-inferred (fused/decided).
  */
 
 export interface ModeEvidence {
-  origin: "source-derived" | "forge-inferred";
+  origin: "source-derived" | "converter-inferred";
   source: string;
   detail: string;
 }
@@ -143,7 +143,7 @@ function estimateForSkill(args: EstimateArgs): SkillModeEstimate {
 
   if (duplicated) {
     ambiguities.push(
-      "同一skillの複数配置を検出(配布コピー)。canonical選択はForgeの推定(skills/優先)。",
+      "同一skillの複数配置を検出(配布コピー)。canonical選択はConverterの推定(skills/優先)。",
     );
   }
 
@@ -284,7 +284,7 @@ function estimateModeAttached(args: ModeAttachedArgs): SkillModeEstimate {
           detail: `${row.label}: ${row.files.join(", ")}`,
         })),
         {
-          origin: "forge-inferred" as const,
+          origin: "converter-inferred" as const,
           source: "level-fusion",
           detail: "README・SKILL.mdの記述からモード値を統合",
         },
@@ -404,7 +404,7 @@ function estimateFileBasedModes(args: FileBasedArgs): SkillModeEstimate {
         usage: "",
         evidence: [
           {
-            origin: "forge-inferred" as const,
+            origin: "converter-inferred" as const,
             source: "always-md",
             detail: `ALWAYS.md exists: ${always.entryPath}`,
           },

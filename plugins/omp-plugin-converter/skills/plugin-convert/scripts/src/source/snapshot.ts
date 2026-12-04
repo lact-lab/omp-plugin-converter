@@ -41,7 +41,7 @@ export function computeContentHash(files: SnapshotFile[]): string {
 }
 
 export async function makeTempRoot(
-  prefix = "omp-plugin-forge-",
+  prefix = "omp-plugin-converter-",
 ): Promise<string> {
   return mkdtemp(join(tmpdir(), prefix));
 }

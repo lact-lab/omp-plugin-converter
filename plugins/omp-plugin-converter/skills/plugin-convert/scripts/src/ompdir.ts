@@ -1,6 +1,6 @@
-/** omp's own directory resolution, replicated for forge.
+/** omp's own directory resolution, replicated for converter.
  *
- * omp does not expose an "ask me for my dirs" API, so forge mirrors the
+ * omp does not expose an "ask me for my dirs" API, so converter mirrors the
  * Observed rules of `@oh-my-pi/pi-utils/src/dirs.ts` (omp 19.4.3 — Knowledge:
  * Findings/omp-marketplace-spec.md, "Observed = implementation detail; omp
  * updates may change it"):
@@ -104,7 +104,7 @@ export function ompPluginsDir(options: OmpDirsOptions = {}): string {
 }
 
 /** omp's marketplace cache (`<plugins>/cache/marketplaces`) — one directory
- * per git marketplace clone, named by catalog name. Forge's default
+ * per git marketplace clone, named by catalog name. Converter's default
  * conversion output lives here too, as `<plugin>/<tree>`. */
 export function ompMarketplacesCacheDir(options: OmpDirsOptions = {}): string {
   return join(ompPluginsDir(options), "cache", "marketplaces");

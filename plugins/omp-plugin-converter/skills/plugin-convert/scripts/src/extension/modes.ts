@@ -30,7 +30,7 @@ export const MODE_INJECT_CAP_BYTES = 16_384;
 export const MODE_INJECT_TOTAL_CAP_BYTES = 32_768;
 
 /** Default deactivation phrases for `autoOff` (whole-message match, runtime
- * side). Forge-inferred template defaults; refined during 4-5 real-machine
+ * side). Converter-inferred template defaults; refined during 4-5 real-machine
  * verification. */
 export const DEFAULT_OFF_PATTERNS = [
   "normal mode",
@@ -76,7 +76,7 @@ export interface ModeSwitchDefinition {
 
 export interface ModesDefinition {
   schema: 1;
-  generatedBy: "omp-plugin-forge";
+  generatedBy: "omp-plugin-converter";
   plugin: string;
   switches: ModeSwitchDefinition[];
 }
@@ -137,7 +137,7 @@ function roleFor(skillRelative: string): ModeFileDefinition["role"] {
 }
 
 /** Suggest triggers are split from the source-derived usage text (e.g.
- * "メール、お知らせ、ES、資料" → per-scene keywords). Forge-inferred. */
+ * "メール、お知らせ、ES、資料" → per-scene keywords). Converter-inferred. */
 function suggestTriggers(usage: string): string[] {
   return usage
     .split(/[、,・/]/)
@@ -161,7 +161,7 @@ function resolveCommand(
   if (portable) return { name: skill.name, origin: "source-derived" };
   // Policy ①: the generator synthesizes `/skill` for mode-attached skills
   // with no source command.
-  return { name: skill.name, origin: "forge-inferred" };
+  return { name: skill.name, origin: "converter-inferred" };
 }
 
 export async function buildModesDefinition(
@@ -265,7 +265,7 @@ export async function buildModesDefinition(
       defaultMode,
       off: {
         value: offValue ?? "off",
-        origin: offValue === null ? "forge-inferred" : "source-derived",
+        origin: offValue === null ? "converter-inferred" : "source-derived",
       },
       autoOff: { enabled: true, patterns: [...DEFAULT_OFF_PATTERNS] },
       suggest: { enabled: true },
@@ -284,7 +284,7 @@ export async function buildModesDefinition(
     return { definition: null, switches: records, warnings };
   }
   return {
-    definition: { schema: 1, generatedBy: "omp-plugin-forge", plugin, switches },
+    definition: { schema: 1, generatedBy: "omp-plugin-converter", plugin, switches },
     switches: records,
     warnings,
   };
