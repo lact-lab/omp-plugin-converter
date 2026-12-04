@@ -11,6 +11,9 @@ const pluginRoot = dirname(here);
 const cliPath = join(pluginRoot, "skills", "plugin-convert", "scripts", "src", "cli.ts");
 const USAGE =
   "usage: /plugin-convert <github-url|owner/repo|local-path> [--out <dir>] (requires bun)";
+// Ghost text shown after "/plugin-convert " — the <...> placeholder form matches
+// omp's convention, so Enter treats it as a hint (inserts nothing), not an argument.
+const ARG_HINT = "<github-url|owner/repo|local-path> [--out <dir>]";
 
 /** Split the raw command text into argv, keeping double-quoted segments
  * (paths with spaces) whole. Throws on an unbalanced quote — a raw quote
@@ -33,6 +36,20 @@ export default function converterExtension(pi) {
   pi.registerCommand("plugin-convert", {
     description:
       "Convert an Agent Skills repo (GitHub URL, owner/repo, or local path) into an OMP plugin distribution. Args: <source> [--out <dir>]. Requires bun.",
+    getArgumentCompletions: (prefix) => {
+      // omp shows the selected item's hint as dim ghost text at the line end
+      // (same mechanism as /plugin's subcommand list). Only until the user
+      // starts typing the real argument, then the popup closes.
+      if (String(prefix ?? "").trim().length > 0) return null;
+      return [
+        {
+          value: "",
+          label: ARG_HINT,
+          hint: ARG_HINT,
+          description: "Source repo to convert",
+        },
+      ];
+    },
     handler: async (args, ctx) => {
       const text = String(args || "").trim();
       if (!text) {

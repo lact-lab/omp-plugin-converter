@@ -2,15 +2,15 @@
   "plugin": "omp-plugin-converter",
   "marketplace": "omp-plugin-converter",
   "version": {
-    "value": "0.1.3",
-    "source": "version bump (source updated: 04fe4fb ≠ previous 5d1b1a0)"
+    "value": "0.1.4",
+    "source": "version bump (source updated: 07c2b2c ≠ previous 04fe4fb)"
   },
   "update": "regenerated",
   "source": {
     "origin": "~/AI/projects/omp-plugin-converter",
     "transport": "local",
-    "commit": "04fe4fb4882e46df5a7f4a76278a883ec12473c1",
-    "contentHash": "sha256:9fbadc2b65c26da95727e78e1495b88302509cb3bfd98438a725e8a84a7a106d"
+    "commit": "07c2b2cbd90ac54d88f7fb1b510b6022abffeea6",
+    "contentHash": "sha256:3ef7dccafd8835a963cce1144610a77a41955fae5058e2ee08359372536d16ce"
   },
   "description": "Convert an Agent Skills repository into an installable OMP plugin distribution. Use when the user wants to convert, package, update, or debug a skills repo conversion for OMP, or asks what the converter plugin does.",
   "files": [
@@ -1276,7 +1276,7 @@
     },
     {
       "path": "plugins/omp-plugin-converter/pi-extension/index.js",
-      "bytes": 4430,
+      "bytes": 5168,
       "origin": "copy"
     },
     {
@@ -1405,7 +1405,6 @@
     "commands/plugin-convert.md (command /plugin-convert is registered by the plugin runtime)"
   ],
   "warnings": [
-    "previous plugin tree removed: plugins/omp-plugin-forge (this run generates omp-plugin-converter)",
     "extension runtime reused from source (2 files): review the copied code before installing",
     "command plugin-convert: static file skipped, the plugin runtime registers /plugin-convert"
   ]
