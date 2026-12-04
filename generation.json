@@ -2,15 +2,15 @@
   "plugin": "omp-plugin-forge",
   "marketplace": "omp-plugin-forge",
   "version": {
-    "value": "0.1.1",
-    "source": "version bump (source updated: 93fc987 ≠ previous 08bac93)"
+    "value": "0.1.2",
+    "source": "version bump (source updated: 5d1b1a0 ≠ previous 93fc987)"
   },
   "update": "regenerated",
   "source": {
     "origin": "~/AI/projects/omp-plugin-forge",
     "transport": "local",
-    "commit": "93fc98794b8bcd0880419c5413ada1ca60dccf2e",
-    "contentHash": "sha256:4ea15b97284fe16520c675a9a8563eb5e7b6a59f2de90ec136a54c5bcfe31256"
+    "commit": "5d1b1a096987b5284f206a8ec917884a22252415",
+    "contentHash": "sha256:04e31c3bd06d80f683981d5f69e53faa56bb242767b3e3872060eb32b9c03322"
   },
   "description": "Convert an Agent Skills repository into an installable OMP plugin distribution. Use when the user wants to convert, package, update, or debug a skills repo conversion for OMP, or asks what the forge plugin does.",
   "files": [
@@ -1286,7 +1286,7 @@
     },
     {
       "path": "plugins/omp-plugin-forge/skills/forge/SKILL.md",
-      "bytes": 3041,
+      "bytes": 3428,
       "origin": "copy"
     },
     {
@@ -1321,7 +1321,7 @@
     },
     {
       "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/cli.ts",
-      "bytes": 12013,
+      "bytes": 16007,
       "origin": "copy"
     },
     {
@@ -1360,6 +1360,11 @@
       "origin": "copy"
     },
     {
+      "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/ompdir.ts",
+      "bytes": 5154,
+      "origin": "copy"
+    },
+    {
       "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/source/github.ts",
       "bytes": 6562,
       "origin": "copy"
@@ -1385,9 +1390,7 @@
       "origin": "copy"
     }
   ],
-  "removed": [
-    "plugins/omp-plugin-forge/commands/forge.md"
-  ],
+  "removed": [],
   "modeSwitches": [],
   "extensionRuntime": {
     "mode": "reuse",

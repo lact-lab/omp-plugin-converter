@@ -3,7 +3,7 @@ name: forge
 description: Convert an Agent Skills repository into an installable OMP plugin distribution. Use when the user wants to convert, package, update, or debug a skills repo conversion for OMP, or asks what the forge plugin does.
 license: MIT
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # forge — Agent Skills を OMP Plugin へ変換する
@@ -15,7 +15,7 @@ metadata:
 `/forge <source> [--out <dir>]` で変換 CLI を起動する(完了時に結果を通知する)。
 
 - `<source>`: GitHub URL(`https://github.com/owner/repo`)・`owner/repo` 形式・ローカルパスのいずれか
-- 出力: marketplace repo 形(`.omp-plugin/marketplace.json` + `plugins/<plugin>/`)+ `generation.json`。既定は `dist/<plugin>`(カレントディレクトリ基準)
+- 出力: marketplace repo 形(`.omp-plugin/marketplace.json` + `plugins/<plugin>/`)+ `generation.json`。既定は omp の marketplace cache 配下 `<omp設定dir>/plugins/cache/marketplaces/<plugin>`(Windows は `C:\Users\<user>\.omp\plugins\cache\marketplaces\nihongo`、Linux/macOS は `~/.omp` または XDG 移行済みなら `$XDG_DATA_HOME/omp` — omp 本体と同じ規則でユーザー・OS 差異を自動解決)。`--out <dir>` で変更可。既定の出力先に git clone(git checkout)等が既にある場合は安全のため中断する
 - 登録: 変換後に `omp plugin marketplace add <出力先>` まで自動実行し、`omp plugin install <plugin>@<marketplace>` で入る。自動登録を止める場合は `--no-register` を付ける
 - 要件: [bun](https://bun.sh) が PATH 上に必要(CLI は TypeScript を `bun run` で実行)
 

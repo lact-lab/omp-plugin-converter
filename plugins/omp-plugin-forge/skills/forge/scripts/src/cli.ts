@@ -1,4 +1,5 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { GeneratorError, InputParseError, SourceError } from "./errors.ts";
@@ -8,12 +9,17 @@ import {
   isUpToDate,
   readPreviousGeneration,
   repoNameFromOrigin,
+  slugifyName,
   sourceAuthorName,
   type GenerationRecord,
 } from "./generate/generate.ts";
 import { parseSourceInput } from "./input/parse-input.ts";
+import {
+  ompMarketplacesCacheDir,
+  ompMarketplacesRegistryPath,
+} from "./ompdir.ts";
 import { resolveSource } from "./source/resolve.ts";
-import type { FetchRecord } from "./types.ts";
+import { isRecord, type FetchRecord } from "./types.ts";
 
 const HELP = `usage: bun run forge <command> [args]
 
@@ -28,9 +34,15 @@ commands:
   generate <github-url|owner/repo|local-path> [--out <dir>] [--owner <name>]
       [--no-register]
       Full pipeline (fetch → analyze → IR → generate). Writes the marketplace
-      tree plus generation.json into --out dir (default: dist/<plugin>).
+      tree plus generation.json into --out dir. Default: omp's marketplace
+      cache, <omp>/plugins/cache/marketplaces/<plugin> (~/.omp; PI_CONFIG_DIR,
+      OMP_PROFILE/PI_PROFILE and $XDG_DATA_HOME/omp resolve like omp itself).
+      The default target must be new or a previous forge output — a git
+      checkout there (omp's own marketplace clone of the same name) is
+      refused. Explicit --out keeps cwd-relative semantics.
       Afterwards registers the marketplace via "omp plugin marketplace add"
-      (pass --no-register to skip; "already exists" is reported as a note).
+      (pass --no-register to skip; "already exists" is reported as a note,
+      with a repoint hint when the registered source points elsewhere).
       The catalog owner defaults to the source author (manifest author or
       GitHub owner); local sources prompt for it when run interactively.
 `;
@@ -69,6 +81,37 @@ export function parseOutArgs(rest: string[]): {
       !(ownerFlag >= 0 && index === ownerFlag + 1),
   );
   return { source: positional[0], out, outGiven: outFlag >= 0, owner, register };
+}
+
+/** Default generate output: omp's marketplace cache, one directory per
+ * converted marketplace (`<omp>/plugins/cache/marketplaces/<plugin>`).
+ * The omp root resolves like omp itself (Windows `%USERPROFILE%\.omp`,
+ * Linux/macOS `~/.omp` or a migrated `$XDG_DATA_HOME/omp`, profiles too), so
+ * conversions land in the same omp-managed tree on every machine and cwd
+ * stops mattering (the /forge extension spawns without a cwd override). */
+export function defaultGenerateDir(origin: string, home?: string): string {
+  const cache = ompMarketplacesCacheDir(home === undefined ? {} : { home });
+  return join(cache, slugifyName(repoNameFromOrigin(origin), origin));
+}
+
+/** Refuse to write the DEFAULT target over a directory that is not a
+ * previous forge output. omp manages marketplace cache dirs itself and
+ * replaces same-named git clones wholesale (promoteCloneToCache rm's the
+ * target), so a git checkout there must never be rewritten; anything else
+ * without a generation record is not forge's either. Explicit --out targets
+ * keep the old semantics — the user picked the path. */
+export async function assertForgeTarget(dir: string): Promise<void> {
+  if (!existsSync(dir)) return;
+  if (existsSync(join(dir, ".git"))) {
+    throw new GeneratorError(
+      `refusing to write ${dir}: it is a git checkout (omp's marketplace clone of the same name, or another repo). Remove it or pass --out <dir>`,
+    );
+  }
+  if ((await readPreviousGeneration(dir)) === null) {
+    throw new GeneratorError(
+      `refusing to write ${dir}: it exists but holds no forge generation.json. Remove it or pass --out <dir>`,
+    );
+  }
 }
 
 /** Ask the user for the marketplace owner (author) name on a TTY; empty
@@ -118,8 +161,9 @@ async function registerMarketplace(
     } else {
       const detail = `${stdout}\n${stderr}`.trim();
       if (/already exists/i.test(detail)) {
+        const repoint = await repointNote(marketplace, dir);
         process.stdout.write(
-          `marketplace ${marketplace} is already registered; install with: ${installCmd}\n`,
+          `marketplace ${marketplace} is already registered; install with: ${installCmd}\n${repoint}`,
         );
       } else {
         process.stderr.write(
@@ -132,6 +176,45 @@ async function registerMarketplace(
     process.stderr.write(
       `warning: marketplace add failed: ${message}\nregister manually: omp plugin marketplace add ${dir}\nthen: ${installCmd}\n`,
     );
+  }
+}
+
+/** When a marketplace of this name is already registered but its stored
+ * source points elsewhere (e.g. an older default output dir), say how to
+ * repoint it — omp registers one source per name, so "already exists"
+ * would otherwise hide that installs would keep coming from the old tree. */
+async function repointNote(marketplace: string, dir: string): Promise<string> {
+  try {
+    const text = await readFile(
+      ompMarketplacesRegistryPath(),
+      "utf8",
+    ).catch(() => null);
+    if (text === null) return "";
+    const json: unknown = JSON.parse(text);
+    if (!isRecord(json) || !Array.isArray(json.marketplaces)) return "";
+    for (const entry of json.marketplaces) {
+      if (!isRecord(entry) || typeof entry.name !== "string") continue;
+      if (entry.name.toLowerCase() !== marketplace.toLowerCase()) continue;
+      const { sourceUri, sourceType } = entry;
+      if (typeof sourceUri !== "string") return "";
+      // Only a LOCAL registration can be "pointing at the old default" —
+      // git/github registrations are expected to differ from a local output
+      // dir (release flows regenerate there on purpose).
+      if (sourceType !== "local") return "";
+      if (resolve(sourceUri) !== resolve(dir)) {
+        return [
+          `note: registered source points elsewhere: ${sourceUri}`,
+          `repoint it to the new output dir:`,
+          `  omp plugin marketplace remove ${marketplace}`,
+          `  omp plugin marketplace add ${dir}`,
+          "",
+        ].join("\n");
+      }
+      return "";
+    }
+    return "";
+  } catch {
+    return "";
   }
 }
 
@@ -185,6 +268,7 @@ async function cmdAnalyze(
 async function cmdGenerate(
   input: string,
   outDir: string | undefined,
+  outGiven: boolean,
   ownerOverride: string | undefined,
   register: boolean,
 ): Promise<void> {
@@ -193,8 +277,11 @@ async function cmdGenerate(
   try {
     const analysis = await analyzeSnapshot(request.raw, snapshot);
     const dir = resolve(
-      outDir ?? join("dist", repoNameFromOrigin(analysis.forgeIr.source.origin)),
+      outDir ?? defaultGenerateDir(analysis.forgeIr.source.origin),
     );
+    if (!outGiven) {
+      await assertForgeTarget(dir);
+    }
     const previous = await readPreviousGeneration(dir);
     // An explicit --owner is a user-visible metadata change: regenerate (and
     // bump) even when the source is unchanged — nothing in the generation
@@ -303,14 +390,14 @@ async function main(argv: string[]): Promise<number> {
         return 0;
       }
       case "generate": {
-        const { source, out, owner, register } = parseOutArgs(rest);
+        const { source, out, outGiven, owner, register } = parseOutArgs(rest);
         if (!source) {
           process.stderr.write(
             "generate requires <source> and optional --out <dir>\n",
           );
           return 2;
         }
-        await cmdGenerate(source, out, owner, register);
+        await cmdGenerate(source, out, outGiven, owner, register);
         return 0;
       }
       default:

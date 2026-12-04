@@ -1,6 +1,6 @@
 {
   "name": "omp-plugin-forge",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Convert an Agent Skills repository into an installable OMP plugin distribution. Use when the user wants to convert, package, update, or debug a skills repo conversion for OMP, or asks what the forge plugin does.",
   "license": "MIT",
   "dependencies": {
