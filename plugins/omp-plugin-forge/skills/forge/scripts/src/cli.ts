@@ -26,21 +26,27 @@ commands:
       readme.json, skillmd.json, resources.json, modes.json and ir.json
       into --out dir (or print discovery JSON to stdout).
   generate <github-url|owner/repo|local-path> [--out <dir>] [--owner <name>]
+      [--no-register]
       Full pipeline (fetch → analyze → IR → generate). Writes the marketplace
       tree plus generation.json into --out dir (default: dist/<plugin>).
+      Afterwards registers the marketplace via "omp plugin marketplace add"
+      (pass --no-register to skip; "already exists" is reported as a note).
       The catalog owner defaults to the source author (manifest author or
       GitHub owner); local sources prompt for it when run interactively.
 `;
 
-/** Shared `<source> [--out <target>] [--owner <name>]` argument parsing.
- * Exported for tests. A missing, blank, or flag-like `--owner` value counts
- * as unset (the bare flag, or a stray `--out`-style token) so it falls
- * through to the generator's author resolution chain. */
+/** Shared `<source> [--out <target>] [--owner <name>] [--no-register]`
+ * argument parsing. Exported for tests. A missing, blank, or flag-like
+ * `--owner` value counts as unset (the bare flag, or a stray `--out`-style
+ * token) so it falls through to the generator's author resolution chain.
+ * `register` defaults to true — generate registers the output with
+ * `omp plugin marketplace add` unless `--no-register` is passed. */
 export function parseOutArgs(rest: string[]): {
   source: string | undefined;
   out: string | undefined;
   outGiven: boolean;
   owner: string | undefined;
+  register: boolean;
 } {
   const outFlag = rest.indexOf("--out");
   const ownerFlag = rest.indexOf("--owner");
@@ -52,14 +58,17 @@ export function parseOutArgs(rest: string[]): {
     !rawOwner.startsWith("--")
       ? rawOwner.trim()
       : undefined;
+  const register = !rest.includes("--no-register");
   const positional = rest.filter(
     (arg, index) =>
       arg !== "--out" &&
       arg !== "--owner" &&
+      arg !== "--register" &&
+      arg !== "--no-register" &&
       !(outFlag >= 0 && index === outFlag + 1) &&
       !(ownerFlag >= 0 && index === ownerFlag + 1),
   );
-  return { source: positional[0], out, outGiven: outFlag >= 0, owner };
+  return { source: positional[0], out, outGiven: outFlag >= 0, owner, register };
 }
 
 /** Ask the user for the marketplace owner (author) name on a TTY; empty
@@ -71,6 +80,59 @@ async function promptAuthor(): Promise<string | null> {
   ).trim();
   rl.close();
   return answer === "" ? null : answer;
+}
+
+/** Register the written marketplace tree with omp via its own CLI
+ * (`omp plugin marketplace add <dir>`). Local marketplaces are read from the
+ * registered path, so no omp-internal state is written here. Never throws:
+ * registration trouble is reported, the conversion itself already succeeded.
+ * "already exists" is a note, not an error — re-running generate against a
+ * registered marketplace is the normal idempotent case. */
+async function registerMarketplace(
+  dir: string,
+  plugin: string | null,
+  marketplace: string | null,
+): Promise<void> {
+  if (plugin === null || marketplace === null) {
+    process.stderr.write(
+      `warning: cannot derive install ID from generation.json; register manually: omp plugin marketplace add ${dir}\n`,
+    );
+    return;
+  }
+  const installCmd = `omp plugin install ${plugin}@${marketplace}`;
+  const omp = process.platform === "win32" ? "omp.exe" : "omp";
+  try {
+    const proc = Bun.spawn(
+      [omp, "plugin", "marketplace", "add", dir],
+      { stdout: "pipe", stderr: "pipe" },
+    );
+    const [stdout, stderr, exitCode] = await Promise.all([
+      new Response(proc.stdout).text(),
+      new Response(proc.stderr).text(),
+      proc.exited,
+    ]);
+    if (exitCode === 0) {
+      process.stdout.write(
+        `marketplace registered: ${marketplace} → install with: ${installCmd}\n`,
+      );
+    } else {
+      const detail = `${stdout}\n${stderr}`.trim();
+      if (/already exists/i.test(detail)) {
+        process.stdout.write(
+          `marketplace ${marketplace} is already registered; install with: ${installCmd}\n`,
+        );
+      } else {
+        process.stderr.write(
+          `warning: marketplace add failed: ${detail || `exit code ${exitCode}`}\nregister manually: omp plugin marketplace add ${dir}\nthen: ${installCmd}\n`,
+        );
+      }
+    }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    process.stderr.write(
+      `warning: marketplace add failed: ${message}\nregister manually: omp plugin marketplace add ${dir}\nthen: ${installCmd}\n`,
+    );
+  }
 }
 
 async function cmdFetch(input: string, out: string | undefined): Promise<void> {
@@ -124,6 +186,7 @@ async function cmdGenerate(
   input: string,
   outDir: string | undefined,
   ownerOverride: string | undefined,
+  register: boolean,
 ): Promise<void> {
   const request = parseSourceInput(input);
   const snapshot = await resolveSource(request);
@@ -143,6 +206,13 @@ async function cmdGenerate(
       process.stdout.write(
         `up to date: ${dir} (source ${analysis.forgeIr.source.commit?.slice(0, 7) ?? analysis.forgeIr.source.contentHash.slice(0, 12)} matches the last conversion, version ${previous?.version})\n`,
       );
+      if (register) {
+        await registerMarketplace(
+          dir,
+          previous?.plugin ?? null,
+          previous?.marketplace ?? null,
+        );
+      }
       return;
     }
     let owner = ownerOverride ?? null;
@@ -177,6 +247,9 @@ async function cmdGenerate(
     }
     for (const file of record.removed) {
       process.stdout.write(`removed: ${file}\n`);
+    }
+    if (register) {
+      await registerMarketplace(dir, record.plugin, record.marketplace);
     }
   } finally {
     await snapshot.cleanup();
@@ -230,14 +303,14 @@ async function main(argv: string[]): Promise<number> {
         return 0;
       }
       case "generate": {
-        const { source, out, owner } = parseOutArgs(rest);
+        const { source, out, owner, register } = parseOutArgs(rest);
         if (!source) {
           process.stderr.write(
             "generate requires <source> and optional --out <dir>\n",
           );
           return 2;
         }
-        await cmdGenerate(source, out, owner);
+        await cmdGenerate(source, out, owner, register);
         return 0;
       }
       default:

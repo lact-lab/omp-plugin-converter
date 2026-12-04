@@ -57,6 +57,9 @@ export interface PreviousGeneration {
   commit: string | null;
   contentHash: string | null;
   version: string;
+  /** Names as written in the record (absent/null in legacy records). */
+  plugin?: string | null;
+  marketplace?: string | null;
 }
 
 export interface SourceIdentity {
@@ -122,7 +125,16 @@ export async function readPreviousGeneration(
   const commit = typeof source?.commit === "string" ? source.commit : null;
   const contentHash =
     typeof source?.contentHash === "string" ? source.contentHash : null;
-  return { commit, contentHash, version: json.version.value };
+  const plugin = typeof json.plugin === "string" ? json.plugin : null;
+  const marketplace =
+    typeof json.marketplace === "string" ? json.marketplace : null;
+  return {
+    commit,
+    contentHash,
+    version: json.version.value,
+    plugin,
+    marketplace,
+  };
 }
 
 interface ContainerInfo {
@@ -981,24 +993,41 @@ export async function generateMarketplace(
     ])].sort(comparePaths);
   }
 
-  // commands/<name>.md — plan → source → OMP markdown. When Forge emits its
-  // own runtime template, that template registers the switch commands
-  // programmatically; a static command file with the same name would be a
-  // second, conflicting definition (extension DESIGN open item 1). The static
-  // form is kept when the runtime is reused from the source (the source owns
-  // its namespace) or absent entirely.
-  const runtimeOwnedCommands =
-    extensionRuntime.mode === "generated"
-      ? new Set(modesDefinition.switches.map((record) => record.command))
-      : new Set<string>();
+  // commands/<name>.md — plan → source → OMP markdown. Static twins of
+  // runtime-registered commands are skipped; see the runtimeOwnedCommands
+  // note below (extension DESIGN open item 1, generalized 2026-12-04).
+  // Commands the plugin runtime registers programmatically. omp reads static
+  // commands/<name>.md in installed marketplace plugins as `<plugin>:<name>`
+  // (claude-plugins provider), so a static twin of a runtime-registered
+  // command shows up twice in the composer (e.g. /forge and
+  // /omp-plugin-forge:forge). Generated runtimes own their mode switches; a
+  // reused source runtime owns every command it registers via a literal
+  // registerCommand("name") call — scan the copied runtime files. Dynamic
+  // names cannot be seen here and keep the static file.
+  const runtimeOwnedCommands = new Set<string>();
+  if (extensionRuntime.mode === "generated") {
+    for (const record of modesDefinition.switches) {
+      runtimeOwnedCommands.add(record.command);
+    }
+  } else {
+    for (const file of extensionRuntime.files) {
+      if (!/\.[cm]?js$/.test(file)) continue;
+      const text = await readSnapshotText(sourceRoot, file);
+      if (text === null) continue;
+      for (const match of text.matchAll(/registerCommand\(\s*["']([^"']+)["']/g)) {
+        const name = match[1];
+        if (name !== undefined && name !== "") runtimeOwnedCommands.add(name);
+      }
+    }
+  }
   const commandPlans = planCommands(ir, warnings);
   for (const plan of commandPlans) {
     if (runtimeOwnedCommands.has(plan.name)) {
       warnings.push(
-        `command ${plan.name}: static file skipped, the generated mode runtime owns /${plan.name}`,
+        `command ${plan.name}: static file skipped, the plugin runtime registers /${plan.name}`,
       );
       excluded.push(
-        `commands/${plan.name}.md (switch command /${plan.name} is registered by the generated mode runtime)`,
+        `commands/${plan.name}.md (command /${plan.name} is registered by the plugin runtime)`,
       );
       continue;
     }

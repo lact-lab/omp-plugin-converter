@@ -2,26 +2,21 @@
   "plugin": "omp-plugin-forge",
   "marketplace": "omp-plugin-forge",
   "version": {
-    "value": "0.1.0",
-    "source": "forge frontmatter metadata.version"
+    "value": "0.1.1",
+    "source": "version bump (source updated: 93fc987 ≠ previous 08bac93)"
   },
-  "update": "first",
+  "update": "regenerated",
   "source": {
     "origin": "~/AI/projects/omp-plugin-forge",
     "transport": "local",
-    "commit": "08bac9378199c6baf506ff42315bbcd52f05bf14",
-    "contentHash": "sha256:91aea4247c5bbefc4883fc056f0df84b903a43e2997a19ed348fc4b4f12ec467"
+    "commit": "93fc98794b8bcd0880419c5413ada1ca60dccf2e",
+    "contentHash": "sha256:4ea15b97284fe16520c675a9a8563eb5e7b6a59f2de90ec136a54c5bcfe31256"
   },
   "description": "Convert an Agent Skills repository into an installable OMP plugin distribution. Use when the user wants to convert, package, update, or debug a skills repo conversion for OMP, or asks what the forge plugin does.",
   "files": [
     {
       "path": ".omp-plugin/marketplace.json",
       "bytes": 471,
-      "origin": "generate"
-    },
-    {
-      "path": "plugins/omp-plugin-forge/commands/forge.md",
-      "bytes": 351,
       "origin": "generate"
     },
     {
@@ -1291,7 +1286,7 @@
     },
     {
       "path": "plugins/omp-plugin-forge/skills/forge/SKILL.md",
-      "bytes": 2658,
+      "bytes": 3041,
       "origin": "copy"
     },
     {
@@ -1326,7 +1321,7 @@
     },
     {
       "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/cli.ts",
-      "bytes": 9134,
+      "bytes": 12013,
       "origin": "copy"
     },
     {
@@ -1351,7 +1346,7 @@
     },
     {
       "path": "plugins/omp-plugin-forge/skills/forge/scripts/src/generate/generate.ts",
-      "bytes": 44218,
+      "bytes": 45352,
       "origin": "copy"
     },
     {
@@ -1390,7 +1385,9 @@
       "origin": "copy"
     }
   ],
-  "removed": [],
+  "removed": [
+    "plugins/omp-plugin-forge/commands/forge.md"
+  ],
   "modeSwitches": [],
   "extensionRuntime": {
     "mode": "reuse",
@@ -1401,6 +1398,10 @@
     ]
   },
   "bundlePolicy": "all-skill-dir-files",
-  "excluded": [],
-  "warnings": []
+  "excluded": [
+    "commands/forge.md (command /forge is registered by the plugin runtime)"
+  ],
+  "warnings": [
+    "command forge: static file skipped, the plugin runtime registers /forge"
+  ]
 }
